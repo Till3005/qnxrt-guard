@@ -1,0 +1,226 @@
+{
+  "tool": "qnxrt-guard",
+  "count": 20,
+  "findings": [
+    {
+      "rule_id": "QNX-ND-001",
+      "severity": "critical",
+      "path": "tools/gpu-dump.c",
+      "line": 452,
+      "col": 2,
+      "message": "'free' inside realtime function 'report_gles_attributes'",
+      "rationale": "Heap operations take arena locks and can trigger page faults \u2014 both unbounded. On QNX the entire point of priority-band scheduling is that a thread at priority 64+ runs when it must; a malloc in the loop hands your deadline to whichever other thread holds the allocator. Allocate working memory at initialization, or use a fixed-block pool (QNX ships malloc arenas tuneable per-thread but the correct fix is architectural: no heap in the loop, ever).",
+      "fix": "preallocate at init, or use a fixed-size memory pool compiled into the RT image",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/sys_memmgmt.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 333,
+      "col": 3,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 338,
+      "col": 5,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 344,
+      "col": 7,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 352,
+      "col": 6,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 356,
+      "col": 5,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 358,
+      "col": 6,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 364,
+      "col": 9,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 367,
+      "col": 9,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 372,
+      "col": 7,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 394,
+      "col": 3,
+      "message": "'fprintf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 411,
+      "col": 3,
+      "message": "'fprintf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 422,
+      "col": 3,
+      "message": "'fprintf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 428,
+      "col": 3,
+      "message": "'fprintf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 432,
+      "col": 2,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 433,
+      "col": 2,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 434,
+      "col": 2,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 435,
+      "col": 2,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 436,
+      "col": 2,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    },
+    {
+      "rule_id": "QNX-ND-002",
+      "severity": "error",
+      "path": "tools/gpu-dump.c",
+      "line": 437,
+      "col": 2,
+      "message": "'printf' inside realtime function 'report_gles_attributes'",
+      "rationale": "On QNX, stdout is not a kernel write \u2014 it is an IPC transaction with whatever resource manager owns the console (serial driver, qconn, or a pseudo-terminal). Your RT thread deschedules, the server runs, replies, and only then do you continue. Worst case is unbounded if the server is busy. For RT telemetry use a lock-free ring buffer drained by a low-priority logger thread \u2014 the QNX idiom is a pulse-notified consumer.",
+      "fix": "buffer into a lock-free ring; flush from a low-priority logger thread",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_threads_scheduling.html"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "tool": "qnxrt-guard",
+  "count": 6,
+  "findings": [
+    {
+      "rule_id": "QNX-ND-001",
+      "severity": "critical",
+      "path": "src/configfile.c",
+      "line": 941,
+      "col": 5,
+      "message": "'free' inside realtime function 'config_insert_srvconf'",
+      "rationale": "Heap operations take arena locks and can trigger page faults \u2014 both unbounded. On QNX the entire point of priority-band scheduling is that a thread at priority 64+ runs when it must; a malloc in the loop hands your deadline to whichever other thread holds the allocator. Allocate working memory at initialization, or use a fixed-block pool (QNX ships malloc arenas tuneable per-thread but the correct fix is architectural: no heap in the loop, ever).",
+      "fix": "preallocate at init, or use a fixed-size memory pool compiled into the RT image",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/sys_memmgmt.html"
+    },
+    {
+      "rule_id": "QNX-TM-002",
+      "severity": "error",
+      "path": "src/log.h",
+      "line": 15,
+      "col": 40,
+      "message": "clock_gettime uses CLOCK_REALTIME \u2014 subject to NTP/operator time jumps",
+      "rationale": "CLOCK_REALTIME is the wall clock: when ntpd or qnet adjusts time of day, it steps. A timeout computed against it can fire hours late or instantly; a velocity estimate divided by a negative dt is not a bug you find in testing \u2014 you find it in the field report. CLOCK_MONOTONIC on QNX never steps and is the only legal clock for control, measurement, and timeouts.",
+      "fix": "switch to CLOCK_MONOTONIC",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_clocks.html"
+    },
+    {
+      "rule_id": "QNX-BF-001",
+      "severity": "warning",
+      "path": "doc/meson.build",
+      "line": 1,
+      "col": 1,
+      "message": "buildfile configures no adaptive partitioning scheduler (APS)",
+      "rationale": "QNX's adaptive partitioning scheduler is the mechanism that guarantees CPU shares per partition even under attack or overload \u2014 the reason a infotainment crash can't freeze the powertrain in a QNX car. Without APS partitions configured in the image, a single runaway best-effort process can starve realtime threads of sustained throughput (priorities protect latency, not bandwidth).",
+      "fix": "configure sched_aps partitions in the startup and assign processes with [partition=]",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_aps.html"
+    },
+    {
+      "rule_id": "QNX-BF-001",
+      "severity": "warning",
+      "path": "meson.build",
+      "line": 1,
+      "col": 1,
+      "message": "buildfile configures no adaptive partitioning scheduler (APS)",
+      "rationale": "QNX's adaptive partitioning scheduler is the mechanism that guarantees CPU shares per partition even under attack or overload \u2014 the reason a infotainment crash can't freeze the powertrain in a QNX car. Without APS partitions configured in the image, a single runaway best-effort process can starve realtime threads of sustained throughput (priorities protect latency, not bandwidth).",
+      "fix": "configure sched_aps partitions in the startup and assign processes with [partition=]",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_aps.html"
+    },
+    {
+      "rule_id": "QNX-BF-001",
+      "severity": "warning",
+      "path": "src/meson.build",
+      "line": 1,
+      "col": 1,
+      "message": "buildfile configures no adaptive partitioning scheduler (APS)",
+      "rationale": "QNX's adaptive partitioning scheduler is the mechanism that guarantees CPU shares per partition even under attack or overload \u2014 the reason a infotainment crash can't freeze the powertrain in a QNX car. Without APS partitions configured in the image, a single runaway best-effort process can starve realtime threads of sustained throughput (priorities protect latency, not bandwidth).",
+      "fix": "configure sched_aps partitions in the startup and assign processes with [partition=]",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_aps.html"
+    },
+    {
+      "rule_id": "QNX-BF-001",
+      "severity": "warning",
+      "path": "tests/meson.build",
+      "line": 1,
+      "col": 1,
+      "message": "buildfile configures no adaptive partitioning scheduler (APS)",
+      "rationale": "QNX's adaptive partitioning scheduler is the mechanism that guarantees CPU shares per partition even under attack or overload \u2014 the reason a infotainment crash can't freeze the powertrain in a QNX car. Without APS partitions configured in the image, a single runaway best-effort process can starve realtime threads of sustained throughput (priorities protect latency, not bandwidth).",
+      "fix": "configure sched_aps partitions in the startup and assign processes with [partition=]",
+      "qnx_doc": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_aps.html"
+    }
+  ]
+}
