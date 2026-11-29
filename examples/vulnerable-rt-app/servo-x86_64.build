@@ -1,0 +1,38 @@
+#
+# servo-x86_64.build — QNX 8.0 boot image buildfile (x86_64, QEMU target)
+#
+# Intentionally minimal AND intentionally flawed: no APS partitions and no
+# explicit priorities, so qnxrt-guard's buildfile rules fire on it.
+# Boot with: mkxfs or mkifs, then QEMU -kernel per QNX 8.0 quickstart.
+#
+
+[virtual=x86_64,binary +compress] .bootstrap = {
+	startup-v86 -v
+	PATH=/proc/boot:/bin:/sbin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib:/lib/dll procnto -v
+}
+
+[+script] .script = {
+	# kernel boot done — bring up system services
+	display_msg "servo demo image booting"
+
+	# no APS configured: any best-effort process can starve the control loop
+	devc-ser8250 -e -c 115200 &
+	reopen /dev/ser1
+
+	# control binary launched with inherited priority — no explicit choice
+	/proc/boot/servo_control &
+
+	reopen
+	[+session] sh &
+}
+
+[type=link] /tmp = /dev/shmem
+[type=link] /dev/console = /dev/ser1
+
+/proc/boot/servo_control = {
+	# servo control binary is embedded in the image
+}
+
+libc.so
+libm.so
+[data=copyright]

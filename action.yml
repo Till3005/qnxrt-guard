@@ -1,0 +1,32 @@
+name: qnxrt-guard
+description: "Realtime correctness analysis for QNX 8.0 C/C++ projects"
+branding:
+  icon: shield
+  color: blue
+inputs:
+  path:
+    description: Project root to analyze
+    default: .
+  fail-on:
+    description: "none|warning|error|critical"
+    default: error
+  sarif-out:
+    description: Write SARIF to this file
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install qnxrt-guard
+      shell: bash
+      run: pip install .
+    - name: Analyze
+      shell: bash
+      run: |
+        ARGS="--fail-on ${{ inputs.fail-on }}"
+        if [ -n "${{ inputs.sarif-out }}" ]; then
+          qnxrt "${{ inputs.path }}" --format sarif -o "${{ inputs.sarif-out }}" || true
+        fi
+        qnxrt "${{ inputs.path }}" $ARGS
