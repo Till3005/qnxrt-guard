@@ -53,7 +53,7 @@ def analyze_path(root: str) -> List[Finding]:
                     except Exception:
                         # a broken rule must never break the analysis
                         continue
-            elif fn.endswith(".build") or fn in ("buildfile", "qnx.build"):
+            elif (fn.endswith(".build") and fn != "meson.build") or fn in ("buildfile", "qnx.build"):
                 for f in scan_buildfile(path, ctx):
                     f.path = rel
                     findings.append(f)
